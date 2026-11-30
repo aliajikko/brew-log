@@ -400,6 +400,8 @@ ol.steps li.active{border-radius:12px}
           <div class="f"><label for="fBag">Bag weight (g)</label><input id="fBag" type="number" inputmode="decimal" min="0" step="1" placeholder="250"></div>
         </div>
         <div class="f"><label for="fClicks">C5 clicks</label><input id="fClicks" type="number" inputmode="decimal" step="0.5" min="0" max="48"></div>
+        <div class="f"><label for="fDial">or the dial reading</label><input id="fDial" inputmode="decimal" placeholder="12.2">
+          <div class="muted small">Number, then clicks past it. 12.2 is 38 clicks.</div></div>
         <div class="f"><label for="fDose">Coffee (g)</label><input id="fDose" type="number" inputmode="decimal" step="0.1" min="0"></div>
         <div class="f"><label for="fWater">Water (g)</label><input id="fWater" type="number" inputmode="decimal" step="1" min="0"></div>
         <div class="f"><label for="fTemp" id="fTempLbl">Water temp (°C)</label><input id="fTemp" type="number" inputmode="decimal" step="1" min="0" max="100">
@@ -567,12 +569,21 @@ ol.steps li.active{border-radius:12px}
       <p class="muted" style="margin:0;font-size:13px">The AeroPress and pour over ranges are so wide that they only rule things out. The narrower V60 and steep and release rows are the useful ones. Source: honestcoffeeguide.com, C5 Pro page.</p>
     </div>
     <div class="box panel">
-      <h3>How the estimates in this log were made</h3>
-      <p style="margin:0">Grinders cannot be compared click for click. The C5 and the Comandante both move the burrs about 30 µm per click, but the burr shape decides how big the grounds come out. Honest Coffee Guide puts both on one micron scale: the Comandante spans 0 to 1090 µm over 40 clicks, about 27 µm of grind per click, and the C5 spans 0 to 950 µm over 48 clicks, about 20 µm per click. So <strong>one Comandante click is worth about 1.4 C5 clicks</strong>. A recipe written at Comandante 22 lands near C5 30.</p>
-      <p style="margin:0">Recipes that only name a style were placed on the C5's own ranges from the table below: fine near espresso 16 to 20 clicks, medium fine 26 to 31, medium 32 to 37, medium coarse 38 to 42, coarse 43 to 48.</p>
-      <p style="margin:0"><strong>The dial is numbers, not clicks.</strong> The C5 dial runs 0 to 15 in one turn, with 3 clicks per number. Reviews that say pour over at 10 to 14 mean numbers, which is 30 to 42 clicks. Earlier versions of this log read one of those as clicks and came out too fine.</p>
-      <p style="margin:0"><strong>Your own cups outrank all of this.</strong> Every estimate here is a starting point, not a setting. Once you have logged a recipe, the Brew tab starts from your best cup of it, moved for the coffee's roast and process.</p>
-      <p class="muted" style="margin:0;font-size:13px">Least reliable: recipes set on unusual burrs, such as the 2025 AeroPress champion's Tigershark burrs, and conversions from a 1Zpresso ZP6, Kinu or café EK43, whose scales are not comparable. Sources: Honest Coffee Guide C5 Pro, Comandante C40 and K-Ultra charts, Coffee Chronicler's C5 review, Pull and Pour's C5 review.</p>
+      <h3>Grind sizes on the C5</h3>
+      <p style="margin:0">Each recipe names a grind size. This table says what that size means on your grinder. The app then picks a spot inside the range for the coffee you are brewing.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Grind size</th><th>Clicks</th><th>Dial</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td>Fine</td><td class="num">15 to 24</td><td class="num">5 to 8</td><td>Short AeroPress, fast steeps</td></tr>
+          <tr><td>Medium fine</td><td class="num">25 to 31</td><td class="num">8.1 to 10.1</td><td>Most AeroPress and Switch recipes</td></tr>
+          <tr><td>Medium</td><td class="num">32 to 37</td><td class="num">10.2 to 12.1</td><td>Pour over, hybrid Switch</td></tr>
+          <tr><td>Medium coarse</td><td class="num">38 to 42</td><td class="num">12.2 to 14</td><td>Large pour overs, long steeps</td></tr>
+          <tr><td>Coarse</td><td class="num">43 to 48</td><td class="num">14.1 to 16</td><td>Cupping, very long steeps</td></tr>
+        </tbody></table></div>
+      <p style="margin:0"><strong>Reading the dial.</strong> The C5 dial shows numbers, with 3 clicks per number. The app writes the dial as number, then clicks past it, so 38 clicks is 12.2 and 33 clicks is 11.</p>
+      <p style="margin:0"><strong>Where inside the range.</strong> Light roasts are harder to extract, so they start toward the finer end. Dark roasts start toward the coarser end. Natural, honey and anaerobic coffees go one click coarser, and a coffee past its peak goes one click finer.</p>
+      <p style="margin:0"><strong>Your own cups outrank all of this.</strong> Once you have logged a recipe, the plan starts from your best cup of it.</p>
+      <p class="muted" style="margin:0;font-size:13px">The ranges assume the C5 spans about 0 to 950 microns over 48 clicks, about 20 microns a click (Honest Coffee Guide), and they agree with Timemore's pour over range of dial 10 to 14. Where a recipe gives only another grinder's setting, it was placed by the size that setting produces. The Switch guide recipes and your own recipes keep their exact numbers.</p>
     </div>
     <div class="box panel">
       <h3>Adjusting from the cup</h3>
@@ -800,6 +811,12 @@ const R = [
 const byId = Object.fromEntries(R.map(r=>[r.id,r]));
 const DEV = {ap:"AeroPress", sw:"Switch", cup:"Cupping"};
 const KIND = {expert:"Expert", champ:"Champion", train:"Training", mine:"Mine", guide:"By bean"};
+/* What each grind size means on the C5, in clicks from zero. The C5 spans roughly 0 to 950 microns over 48 clicks,
+   about 20 microns a click, so the usual size names land here. A recipe names a size, the coffee picks the spot inside it. */
+const BANDS={F:{n:"fine",lo:15,hi:24},MF:{n:"medium fine",lo:25,hi:31},M:{n:"medium",lo:32,hi:37},MC:{n:"medium coarse",lo:38,hi:42},C:{n:"coarse",lo:43,hi:48}};
+const RECIPE_BAND={"hoffmann-ultimate-ap":"MF","kasuya-ap":"C","chronicler-light-ap":"F","chronicler-long-ap":"C","hedrick-ap":"MF","wac-2025":"C","wac-2024":"MC","wac-2023":"MC","wac-2022":"C","wac-2021":"M","wac-2019":"MC","wac-2018":"MC","wac-2017":"MC","wac-2016":"C","wac-2015":"M",
+  "kasuya-hybrid":"MF","kasuya-new-hybrid":"MC","kasuya-switch-2022":"M","kasuya-iced-2026":"MC","chronicler-5050":"MF","chronicler-8g":"MF","hoffmann-switch":"F","hario-official":"MF","winton-immersion":"MF","winton-bloom":"MF","fukahori":"M","sherry-hsu":"MC","boen":"MF","wibawa":"M"};
+R.forEach(r=>{const b=BANDS[RECIPE_BAND[r.id]];if(b){r.band=b;r.c5=`${b.lo} to ${b.hi}`}});
 /* Your own recipes live beside the built-in ones, so the timer, the log and the coach treat them the same. */
 let myRecipes = lsGet("recipes-local",[]);
 function syncMyRecipes(){
@@ -815,6 +832,24 @@ const mmss = s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(
 const ratio = (d,w)=>d&&w?"1:"+(w/d).toFixed(1).replace(/\.0$/,""):"–";
 const parseTime = v=>{if(!v)return null;const m=String(v).trim().match(/^(\d+)[:.,](\d{2})$/);if(m)return +m[1]*60+ +m[2];const n=parseFloat(v);return isNaN(n)?null:n};
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
+/* The C5 dial shows numbers 0 to 15 with 3 clicks each, so 38 clicks reads 12.2 on the grinder: number 12 plus 2 clicks. */
+function dial(c){if(c==null||c==="")return "";c=Math.round(+c);const n=Math.floor(c/3),k=c-n*3;return k?`${n}.${k}`:String(n)}
+function dialToClicks(v){const m=String(v||"").trim().replace(",",".").match(/^(\d{1,2})(?:\.(\d))?$/);return m?+m[1]*3+ +(m[2]||0):null}
+/* Adds the dial reading after every grind setting shown in a part of the page. Amounts like "3 clicks finer" are left alone. */
+function dialText(t){
+  if(!/clicks/.test(t))return t;
+  return t.replace(/\b(\d{2}) to (\d{2}) clicks\b(?! \(dial)(?! (?:finer|coarser))/g,(m,a,b)=>`${m} (dial ${dial(a)} to ${dial(b)})`)
+    .replace(/(^|[^\d.])(\d{2}(?:\.5)?) clicks\b(?! \(dial)(?! (?:finer|coarser))/g,(m,pre,a)=>`${pre}${a} clicks (dial ${dial(a)})`);
+}
+function dialify(el){
+  if(!el)return;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=dialText(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t});
+  el.querySelectorAll(".stat").forEach(st=>{const k=st.querySelector(".k"),v=st.querySelector(".v");
+    if(!k||!v||!/^C5/i.test(k.textContent)||/dial/.test(v.textContent))return;
+    const m=v.textContent.match(/\d+/g);if(!m)return;
+    v.insertAdjacentHTML("beforeend",`<div class="muted" style="font-size:12px;font-weight:500">dial ${dial(m[0])}${m[1]?" to "+dial(m[1]):""}</div>`)});
+}
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNCED_KEYS.includes(k)&&!syncApplying&&typeof syncChanged==="function")syncChanged()}
 const SYNCED_KEYS=["brews-local","beans-local","recipes-local","sync-deleted"];let syncApplying=false;
@@ -841,7 +876,7 @@ function chipGroup(el,onChange){
 let brews = lsGet("brews-local",[]);
 let beans = lsGet("beans-local",[]);
 let db = null;
-function renderAll(){renderHistory();renderRecipes();renderBeans();fillBeanPick();renderCoach();if(document.getElementById("brewBean")){fillBrewBean();renderPlan()}if(document.getElementById("backupNote"))backupNote()}
+function renderAll(){renderHistory();renderRecipes();renderBeans();fillBeanPick();renderCoach();["#history","#beanList","#finList","#beanInfo"].forEach(i=>dialify($(i)));if(document.getElementById("brewBean")){fillBrewBean();renderPlan()}if(document.getElementById("backupNote"))backupNote()}
 function setSync(on,text){$("#syncDot").classList.toggle("on",on);$("#syncText").textContent=text}
 setSync(true,"Saved on this phone");
 (async()=>{try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}})();
@@ -891,7 +926,7 @@ function renderRecipes(){
         <div class="body">
           <dl class="kv">
             ${r.temp?`<dt>Water temp</dt><dd>${esc(r.temp)}</dd>`:""}
-            ${r.grind?`<dt>Grind</dt><dd>${esc(r.grind)}</dd>`:""}
+            ${r.grind?`<dt>Grind</dt><dd>${esc(r.grind)}${r.band?`. On the C5, ${r.band.n} is ${r.band.lo} to ${r.band.hi} clicks`:""}</dd>`:""}
             ${r.bypass?`<dt>Bypass</dt><dd>${esc(r.bypass)}${typeof r.bypass==="number"?" g":""}</dd>`:""}
             ${r.setup?`<dt>Setup</dt><dd>${esc(r.setup)}</dd>`:""}
           </dl>
@@ -902,6 +937,7 @@ function renderRecipes(){
       </details>
     </article>`).join("");
 }
+const _renderRecipes=renderRecipes;renderRecipes=function(){_renderRecipes();dialify($("#recipeList"))};
 $("#recipeList").addEventListener("click",e=>{
   const b=e.target.closest("[data-brew]"); if(b){pickBrew(b.dataset.brew);showTab("brew");window.scrollTo(0,0);return}
   const l=e.target.closest("[data-log]"); if(l){prefillFromRecipe(l.dataset.log);showTab("log");window.scrollTo(0,0);return}
@@ -1040,6 +1076,7 @@ function renderPlan(){
       if(!fresh&&cur.kind!=="guide")return "";
       return `<div class="pmove"><b>For this coffee the guide suggests ${esc(sg.r.name)}.</b> ${esc(sg.why)} <button type="button" class="linkbtn" data-usesuggest="${esc(sg.r.id)}">Use it</button></div>`})()}`;
 }
+const _renderPlan=renderPlan;renderPlan=function(){_renderPlan();dialify($("#brewPlan"));dialify($("#brewStats"))};
 $("#brewPlan").addEventListener("click",e=>{const b=e.target.closest("[data-usesuggest]");if(b){pickBrew(b.dataset.usesuggest);window.scrollTo(0,0)}});
 $("#brewBean").addEventListener("change",()=>{lsSet("brewBean",$("#brewBean").value);renderPlan()});
 function pickBrew(id){
@@ -1166,7 +1203,11 @@ function resetForm(clearCoffee=true){
 $("#fDevice").addEventListener("change",()=>fillRecipeOptions($("#fDevice").value));
 fRecipe.addEventListener("change",()=>{showRecipeInfo();if(fRecipe.value)prefillFromRecipe(fRecipe.value);else syncTemp2()});
 $("#fScore").addEventListener("input",()=>$("#vScore").textContent=$("#fScore").value);
-function updateRatio(){const d=+$("#fDose").value,w=+$("#fWater").value;$("#ratioOut").textContent=d&&w?`Ratio ${ratio(d,w)}`:""}
+function updateRatio(){const d=+$("#fDose").value,w=+$("#fWater").value;$("#ratioOut").textContent=d&&w?`Ratio ${ratio(d,w)}`:"";syncDial()}
+function syncDial(){const c=$("#fClicks").value;$("#fDial").value=c===""?"":dial(c)}
+$("#fClicks").addEventListener("input",syncDial);
+$("#fDial").addEventListener("input",()=>{const c=dialToClicks($("#fDial").value);if(c!=null&&c<=48){$("#fClicks").value=c;$("#fClicks").dispatchEvent(new Event("change"))}});
+$("#fDial").addEventListener("blur",syncDial);
 $("#fDose").addEventListener("input",updateRatio);$("#fWater").addEventListener("input",updateRatio);
 $("#clearForm").addEventListener("click",()=>resetForm(true));
 
@@ -1361,20 +1402,29 @@ function planFor(r,ctx){
     why.push(`Your best cup of ${ctx.name} on this recipe was ${b.score}/10 at ${b.clicks} clicks, so it starts there.`);
   }else if(good.length){
     const b=best(good);clicks=b.clicks;if(b.temp!=null)t1=b.temp;if(b.temp2!=null)t2=b.temp2;from="recipe";
-    why.push(`Your best cup on this recipe was ${b.score}/10 at ${b.clicks} clicks with ${b.bean||"another coffee"}.${range&&(b.clicks<range.lo-2||b.clicks>range.hi+2)?` The research estimate for the C5 is ${r.c5}, so if this coffee runs ${b.clicks<range.lo?"slow or bitter, go coarser toward it":"fast or sour, go finer toward it"}.`:""}`);
+    why.push(`Your best cup on this recipe was ${b.score}/10 at ${b.clicks} clicks with ${b.bean||"another coffee"}.${range&&(b.clicks<range.lo-2||b.clicks>range.hi+2)?` ${r.band?`The recipe asks for a ${r.band.n} grind, which is`:"The estimate for the C5 is"} ${r.c5} clicks, so if this coffee runs ${b.clicks<range.lo?"slow or bitter, go coarser toward it":"fast or sour, go finer toward it"}.`:""}`);
     const rb=roastIdx(b.roast);
     if(ri!=null&&rb!=null&&ri!==rb){
       const d=ri-rb;clicks+=d*2;if(t1!=null)t1-=d;
       why.push(`${ctx.name||"This coffee"} is roasted ${d<0?"lighter":"darker"}, so ${Math.abs(d*2)} clicks ${d<0?"finer":"coarser"}${t1!=null?` and ${Math.abs(d)} °C ${d<0?"hotter":"cooler"}`:""}.`);
     }
+  }else if(r.band){
+    const bd=r.band,span=bd.hi-bd.lo,pos=[.15,.3,.5,.7,.85][ri==null?2:ri];
+    clicks=Math.round(bd.lo+span*pos);
+    why.push(`The recipe asks for a ${bd.n} grind, which is ${bd.lo} to ${bd.hi} clicks on the C5.`);
+    why.push(ri==null?`No roast is set for ${ctx.name||"this coffee"}, so it starts in the middle.`:ri<2?`${ctx.name||"This coffee"} is a ${roastWord(ctx.roast)} roast, which is harder to extract, so it starts toward the finer end.`:ri>2?`${ctx.name||"This coffee"} is a ${roastWord(ctx.roast)} roast, which extracts easily, so it starts toward the coarser end.`:`${ctx.name||"This coffee"} is a medium roast, so it starts in the middle.`);
+    if(/natural|anaerobic|honey/.test(pr)&&clicks<bd.hi){clicks+=1;why.push(`One click coarser for a ${pr} coffee, which gives up its flavour more easily than a washed one.`)}
+    const ageNow=ctx.roastDate?Math.round((new Date(today())-new Date(ctx.roastDate))/864e5):null;
+    if(ageNow!=null&&ageNow>restFor(ctx.roast).peak&&clicks>bd.lo){clicks-=1;why.push("One click finer because the coffee is past its peak.")}
+    if(ri!=null&&ri!==2&&t1!=null&&!/light|dark/i.test(String(r.temp))){const d=ri-2;t1-=d;why.push(`${Math.abs(d)} °C ${d<0?"hotter":"cooler"} than the recipe for the roast.`)}
   }else if(clicks!=null){
-    why.push(r.tuned?`The guide sets ${String(r.grind).replace("C5 ","")} for this profile, which is ${r.c5} clicks.`:`The recipe's C5 estimate is ${r.c5} clicks.`);
+    why.push(r.tuned?`The guide sets ${r.c5} clicks for this profile.`:`The recipe's C5 estimate is ${r.c5} clicks.`);
     if(!r.tuned&&ri!=null&&ri!==2){
       const d=ri-2;clicks+=d*2;const roastSpecific=/light|dark/i.test(String(r.temp));if(t1!=null&&!roastSpecific)t1-=d;
       why.push(`Moved ${Math.abs(d*2)} clicks ${d<0?"finer":"coarser"}${t1!=null&&!roastSpecific?` and ${Math.abs(d)} °C ${d<0?"hotter":"cooler"}`:""} for a ${roastWord(ctx.roast)} roast.`);
     }
   }
-  if(!r.tuned&&from!=="coffee"&&/natural|anaerobic|honey/.test(pr)&&clicks!=null){
+  if(!r.tuned&&!(r.band&&from==="estimate")&&from!=="coffee"&&/natural|anaerobic|honey/.test(pr)&&clicks!=null){
     clicks+=1;if(t1!=null)t1-=1;
     why.push(`One click coarser${t1!=null?" and 1 °C cooler":""} for a ${pr} coffee, which gives up its flavour more easily than a washed one.`);
   }
@@ -1711,6 +1761,7 @@ function renderCoach(){
     <div class="row" style="margin-top:8px"><button class="btn primary small" type="button" data-cuse>Set up this brew</button>${(v.done||v.state==="dialled")&&!coachPush?`<button class="btn small" type="button" data-cpush>Push it anyway</button>`:""}${coachPush?`<button class="btn small" type="button" data-cstop>Back to the settled cup</button>`:""}</div>
     ${rr.n?`<div class="muted" style="font-size:12px;margin-top:8px">This suggestion has improved the next cup ${rr.hit} of ${rr.n} times.${rr.n>=6&&rr.hit/rr.n<0.5?" It is below half, so it has been retired and you are seeing the fallback.":""}</div>`:""}`;
 }
+const _renderCoach=renderCoach;renderCoach=function(){_renderCoach();dialify($("#coachCard"));dialify($("#beanInfo"))};
 $("#coachCard").addEventListener("click",e=>{
   const c=coachCtx,v=coachNow;if(!c||!v)return;
   const pr=e.target.closest("[data-p]"),use=e.target.closest("[data-cuse]"),pu=e.target.closest("[data-cpush]"),st=e.target.closest("[data-cstop]");
@@ -1751,9 +1802,9 @@ function updateHint(){
   const b=normBrew(formBrew());
   if(!b.extraction&&!b.strength&&!b.bug&&!flavourRead(b)){h.hidden=true;return}
   const v=liveAdvice(b);
-  h.hidden=false;h.innerHTML=`<b>${esc(v.head)}</b> ${esc(v.body)}${v.note?`<div style="margin-top:6px">${esc(v.note)}</div>`:""}`;
+  h.hidden=false;h.innerHTML=`<b>${esc(v.head)}</b> ${esc(v.body)}${v.note?`<div style="margin-top:6px">${esc(v.note)}</div>`:""}`;dialify(h);
 }
-function onTaste(){updateHint();const v=liveAdvice(normBrew(formBrew())),n=$("#fNext");if(!n.value||n.value===autoNext){n.value=v.head||"";autoNext=n.value}}
+function onTaste(){updateHint();const v=liveAdvice(normBrew(formBrew())),n=$("#fNext");if(!n.value||n.value===autoNext){n.value=dialText(v.head||"");autoNext=n.value}}
 ["fStrength","fExtraction","fVs"].forEach(id=>$("#"+id).addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;setOpt(id,b.getAttribute("aria-pressed")==="true"?"":b.dataset.v);onTaste()}));
 ["#fDevice","#fRecipe","#fBeanPick","#fRoastDate","#fBean","#fRoast","#fProcess","#fClicks","#fDose","#fWater","#fTemp","#fTemp2"].forEach(sel=>{const e=$(sel);if(e)e.addEventListener("change",()=>renderCoach())});
 
