@@ -343,6 +343,7 @@ ol.steps li.active{border-radius:12px}
         <button class="chip" aria-pressed="false" data-v="expert">Experts</button>
         <button class="chip" aria-pressed="false" data-v="champ">Champions</button>
         <button class="chip" aria-pressed="false" data-v="train">Training</button>
+        <button class="chip" aria-pressed="false" data-v="guide">By bean</button>
         <button class="chip" aria-pressed="false" data-v="mine">Mine</button>
       </div>
     </div>
@@ -481,6 +482,7 @@ ol.steps li.active{border-radius:12px}
         <div class="f"><label for="bRoastDate">Roast date</label><input id="bRoastDate" type="date"></div>
         <div class="f"><label for="bBag">Bag weight (g)</label><input id="bBag" type="number" inputmode="decimal" min="0" step="1"></div>
         <div class="f wide"><label for="bNotes">Roaster's notes</label><input id="bNotes" placeholder="Guava, strawberry, jelly"></div>
+        <label class="wide" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="bDecaf" style="width:18px;height:18px"> This is a decaf</label>
         <div class="row wide between">
           <button class="btn" type="button" id="beanCancel">Cancel</button>
           <button class="btn primary" type="submit" id="beanSave">Save coffee</button>
@@ -746,6 +748,38 @@ const R = [
  src:"https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe", verified:true},
 
 /* Training */
+/* Switch recipes by bean profile, from Ali's Switch brewing guide. 15 g dose. The dial numbers are the C5's, 3 clicks each.
+   They are already tuned to roast and process, so the plan does not shift them again. */
+{id:"guide-light-washed", dev:"sw", kind:"guide", tuned:true, name:"Light roast, washed", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:250, temp:"95 °C", grind:"C5 dial 12 to 13", c5:"36 to 39", setup:"Rinse the paper and preheat the brewer well.",
+ steps:[{t:0,v:"open",a:"Bloom with 50 g. Swirl."},{t:40,v:"open",a:"Pour to 120 g."},{t:70,v:"closed",a:"Close. Pour to 250 g. One gentle stir."},{t:120,v:"open",a:"Open and drain."},{t:180,a:"Done, 2:45 to 3:15."}],
+ notes:"For clarity, juicy acidity and sweetness. These are the hardest coffees to extract, so they need heat. With no temperature control, use water straight off the boil. Thin and a little sour: one click finer first, then steep until 2:15.",
+ src:"", verified:true},
+{id:"guide-light-natural", dev:"sw", kind:"guide", tuned:true, name:"Light roast, natural or honey", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:235, temp:"93 °C", grind:"C5 dial 13", c5:"39", setup:"Rinse the paper. Valve closed to start.",
+ steps:[{t:0,v:"closed",a:"Pour 60 g. Swirl."},{t:45,v:"closed",a:"Pour to 235 g. Do not stir."},{t:120,v:"open",a:"Open and drain."},{t:180,a:"Done, 2:45 to 3:15."}],
+ notes:"For ripe fruit and sweetness without boozy harshness. Starting closed gives more body. Boozy, harsh or bitter means over-extracted: go cooler or coarser. Naturals make more fines, so the drain is often slower.",
+ src:"", verified:true},
+{id:"guide-light-anaerobic", dev:"sw", kind:"guide", tuned:true, name:"Light roast, anaerobic", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:240, temp:"91 °C", grind:"C5 dial 13 to 14", c5:"39 to 42", setup:"Rinse the paper. Valve closed to start.",
+ steps:[{t:0,v:"closed",a:"Pour 60 g. Swirl."},{t:45,v:"closed",a:"Pour to 240 g. Do not stir."},{t:120,v:"open",a:"Open and drain."},{t:165,a:"Done, 2:30 to 3:00."}],
+ notes:"For anaerobic, co-fermented and experimental lots. Treated like a natural, a little cooler and half a number coarser. These are intense, and the fruit turns funky if you push too hard.",
+ src:"", verified:true},
+{id:"guide-medium", dev:"sw", kind:"guide", tuned:true, name:"Medium roast", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:240, temp:"91 °C", grind:"C5 dial 14", c5:"42", setup:"Rinse the paper. Valve closed.",
+ steps:[{t:0,v:"closed",a:"Pour all 240 g. Stir gently 3 times."},{t:120,v:"open",a:"Swirl once, then open the valve."},{t:175,a:"Done, 2:45 to 3:00."}],
+ notes:"For sweetness, body and balance. These extract easily, and bitterness is a bigger risk than sourness. For more body use 225 g of water, for more clarity 248 g.",
+ src:"", verified:true},
+{id:"guide-dark", dev:"sw", kind:"guide", tuned:true, name:"Dark roast", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:240, temp:"86 °C", grind:"C5 dial 15", c5:"45", setup:"Rinse the paper. Valve closed. Let boiled water rest about 2 minutes.",
+ steps:[{t:0,v:"closed",a:"Pour all 240 g. No stirring."},{t:120,v:"open",a:"Open and drain."},{t:160,a:"Done, 2:30 to 2:45."}],
+ notes:"For sweetness and body without ashy bitterness. Dark beans extract very fast, so keep everything gentle. Still bitter: coarser or cooler. Hollow or watery: finer.",
+ src:"", verified:true},
+{id:"guide-decaf", dev:"sw", kind:"guide", tuned:true, name:"Decaf", author:"Switch guide", cred:"By bean profile",
+ dose:15, water:240, temp:"89 °C", grind:"C5 dial 14", c5:"42", setup:"Rinse the paper. Valve closed.",
+ steps:[{t:0,v:"closed",a:"Pour all 240 g. No stirring."},{t:120,v:"open",a:"Open and drain."},{t:160,a:"Done, 2:30 to 2:45."}],
+ notes:"Decaf extracts quickly, like a roast one step darker than it looks. It goes stale faster, so brew it within 2 to 3 weeks of roasting.",
+ src:"", verified:true},
 {id:"train-under", dev:"ap", kind:"train", name:"Extraction triangle 1: under", author:"Training", cred:"Brew all three back to back with one coffee",
  dose:15, water:250, temp:"93 °C", grind:"10 clicks coarser than your usual", c5:"about 40", setup:"Standard. One paper filter. Label the cup 1.",
  steps:[{t:0,a:"Pour 250 g and insert the plunger."},{t:60,a:"Press quickly, about 15 seconds."},{t:75,a:"Done. Set it aside to cool."}],
@@ -765,7 +799,7 @@ const R = [
 ];
 const byId = Object.fromEntries(R.map(r=>[r.id,r]));
 const DEV = {ap:"AeroPress", sw:"Switch", cup:"Cupping"};
-const KIND = {expert:"Expert", champ:"Champion", train:"Training", mine:"Mine"};
+const KIND = {expert:"Expert", champ:"Champion", train:"Training", mine:"Mine", guide:"By bean"};
 /* Your own recipes live beside the built-in ones, so the timer, the log and the coach treat them the same. */
 let myRecipes = lsGet("recipes-local",[]);
 function syncMyRecipes(){
@@ -848,7 +882,7 @@ function renderRecipes(){
         <div class="row" style="gap:6px"><span class="tag ${r.dev}">${DEV[r.dev]}</span><span class="tag ${r.mine?"mine":"plain"}">${KIND[r.kind]}</span>${r.verified?"":`<span class="tag warn">Unverified</span>`}</div>
         <h3>${esc(r.name)}</h3>
         <div class="by">${esc(r.author)}${r.cred?". "+esc(r.cred):""}</div>
-        ${stats([["Coffee",r.dose+" g"],["Water",r.water+" g"],["Ratio",ratio(r.dose,r.water)],[r.mine?"C5":"C5 est.",r.c5||"–"]])}
+        ${stats([["Coffee",r.dose+" g"],["Water",r.water+" g"],["Ratio",ratio(r.dose,r.water)],[r.mine||r.tuned?"C5":"C5 est.",r.c5||"–"]])}
         ${bestFor(r.id)}
         <div class="row"><button class="btn small primary" data-brew="${r.id}">Brew this</button>${r.dev==="cup"?"":`<button class="btn small" data-log="${r.id}">Log this</button>`}${r.mine?`<button class="btn small" data-redit="${r.id}">Edit</button>`:r.dev==="cup"?"":`<button class="btn small" data-rcopy="${r.id}">Copy and adjust</button>`}</div>
       </div>
@@ -978,7 +1012,7 @@ function fillBrewBean(){
 }
 function brewCtx(){
   const b=allBeans().find(x=>x.id===$("#brewBean").value);
-  return b?{name:b.name,roaster:b.roaster||"",roast:b.roast||"",process:b.process||"",roastDate:b.roastDate||"",beanId:b.id}:null;
+  return b?{name:b.name,roaster:b.roaster||"",roast:b.roast||"",process:b.process||"",roastDate:b.roastDate||"",notes:b.notes||"",decaf:!!b.decaf,beanId:b.id}:null;
 }
 function renderPlan(){
   const el=$("#brewPlan");if(!el||typeof cur==="undefined")return;
@@ -1000,8 +1034,13 @@ function renderPlan(){
   el.innerHTML=`<div class="eyebrow">${ctx?"Your plan for "+esc(ctx.name):"Starting point"}</div>
     <div class="ptop">${p.clicks!=null?p.clicks+" clicks":"Grind by eye"}  ·  ${temps}  ·  ${sDose()} g to ${sWater()} g</div>
     ${move?`<div class="pmove"><b>The one change to try:</b> ${esc(move)}</div>`:""}
-    <div class="pwhy">${esc([...p.why,p.rest].filter(Boolean).join(" "))}</div>`;
+    <div class="pwhy">${esc([...p.why,p.rest].filter(Boolean).join(" "))}</div>${(()=>{
+      if(!ctx)return "";const sg=suggestFor(ctx);if(!sg||sg.r.id===cur.id)return "";
+      const bb=allBeans().find(x=>x.id===ctx.beanId),fresh=bb&&!brewsFor(bb).length;
+      if(!fresh&&cur.kind!=="guide")return "";
+      return `<div class="pmove"><b>For this coffee the guide suggests ${esc(sg.r.name)}.</b> ${esc(sg.why)} <button type="button" class="linkbtn" data-usesuggest="${esc(sg.r.id)}">Use it</button></div>`})()}`;
 }
+$("#brewPlan").addEventListener("click",e=>{const b=e.target.closest("[data-usesuggest]");if(b){pickBrew(b.dataset.usesuggest);window.scrollTo(0,0)}});
 $("#brewBean").addEventListener("change",()=>{lsSet("brewBean",$("#brewBean").value);renderPlan()});
 function pickBrew(id){
   cur=byId[id]||R[0];pick.value=cur.id;lsSet("brewRecipe",cur.id);resetTimer();
@@ -1016,7 +1055,7 @@ pick.addEventListener("change",()=>pickBrew(pick.value));
 function renderBrew(){
   if(typeof renderPlan==="function")setTimeout(renderPlan,0);
   $("#brewName").innerHTML=`<span>${recipeHead(cur)}</span>`;
-  $("#brewStats").innerHTML = stats([["Coffee",sDose()+" g"],["Water",sWater()+" g"],["Ratio",ratio(sDose(),sWater())],["Temp",cur.temp||"–"],[cur.mine?"C5":"C5 est.",cur.c5||"–"]]);
+  $("#brewStats").innerHTML = stats([["Coffee",sDose()+" g"],["Water",sWater()+" g"],["Ratio",ratio(sDose(),sWater())],["Temp",cur.temp||"–"],[cur.mine||cur.tuned?"C5":"C5 est.",cur.c5||"–"]]);
   $("#brewDose").value=sDose();
   $("#doseReset").hidden=scale===1;
   $("#brewPrep").textContent = scaleText(cur.setup)+(scale===1?"":`  Scaled from the recipe's ${cur.dose} g.`);
@@ -1280,6 +1319,33 @@ function recipeTemps(r,roast){
   return [one(t)];
 }
 function twoTemps(r){return recipeTemps(r).length>1}
+/* Which Switch guide recipe suits a coffee. Roast decides first, then process, as the guide reads a bag.
+   With no roast set it reads the tasting notes, and says so. */
+const NOTE_LIGHT=/fruit|berry|berries|citrus|lemon|lime|orange|grapefruit|floral|flower|jasmine|rose|blossom|bergamot|tea\b|peach|apricot|nectarine|melon|mango|guava|pineapple|passion|lychee|apple|grape|cherry|plum|tropical|juicy|bright|jelly|candy|gum/i;
+const NOTE_MED=/chocolate|cocoa|caramel|toffee|nut|almond|hazelnut|praline|biscuit|brown sugar|molasses|malt/i;
+const NOTE_DARK=/smok|roasty|bittersweet|ashy|dark chocolate|tobacco/i;
+function suggestFor(b){
+  if(!b||!b.name)return null;
+  const txt=[b.name,b.notes].join(" "),pr=String(b.process||"").toLowerCase();
+  const mk=(id,why)=>({r:byId[id],why});
+  if(b.decaf||/decaf/i.test(txt))return mk("guide-decaf","It is a decaf, which extracts quickly, so cooler water and no stirring.");
+  let ri=roastIdx(b.roast),how=b.roast?`a ${String(b.roast).toLowerCase()} roast`:"";
+  if(ri==null){
+    if(NOTE_DARK.test(txt)){ri=4;how="no roast is set, and the notes read dark"}
+    else if(NOTE_LIGHT.test(txt)){ri=0;how="no roast is set, and the fruit or floral notes point to a light roast"}
+    else if(NOTE_MED.test(txt)){ri=2;how="no roast is set, and the chocolate, caramel or nut notes point to a medium roast"}
+    else{ri=0;how="no roast is set, so this assumes a light filter roast"}
+  }
+  const tip=b.roast?"":" Set the roast on the coffee for a surer match.";
+  const lead=b.roast?`It is ${how}`:how.charAt(0).toUpperCase()+how.slice(1);
+  if(ri>=3)return mk("guide-dark",`${lead}. Dark beans extract fast, so cool water and a coarse grind keep it sweet.${tip}`);
+  if(ri===2)return mk("guide-medium",`${lead}. Medium roasts extract easily, so a simple full immersion suits it.${tip}`);
+  if(/anaerobic|carbonic|ferment/.test(pr+" "+txt.toLowerCase())||pr==="other")
+    return mk("guide-light-anaerobic",`${lead}, ${pr==="other"?"and the process is Other, so it is treated as experimental":"anaerobic"}. These are intense, so slightly cooler water keeps the fruit clean.${tip}`);
+  if(/natural|honey/.test(pr))return mk("guide-light-natural",`${lead}, ${pr} process. Fruit-forward coffees get a closed start for body and sweetness.${tip}`);
+  return mk("guide-light-washed",`${lead}, ${pr==="washed"?"washed":"with no process set, so it is treated as washed"}. Hot water and an open bloom bring out clarity.${tip}`);
+}
+
 /* Where to start a recipe with a particular coffee: your own cups first, then the recipe, moved for roast and process. */
 function planFor(r,ctx){
   ctx=ctx||{};
@@ -1302,13 +1368,13 @@ function planFor(r,ctx){
       why.push(`${ctx.name||"This coffee"} is roasted ${d<0?"lighter":"darker"}, so ${Math.abs(d*2)} clicks ${d<0?"finer":"coarser"}${t1!=null?` and ${Math.abs(d)} °C ${d<0?"hotter":"cooler"}`:""}.`);
     }
   }else if(clicks!=null){
-    why.push(`The recipe's C5 estimate is ${r.c5} clicks.`);
-    if(ri!=null&&ri!==2){
+    why.push(r.tuned?`The guide sets ${String(r.grind).replace("C5 ","")} for this profile, which is ${r.c5} clicks.`:`The recipe's C5 estimate is ${r.c5} clicks.`);
+    if(!r.tuned&&ri!=null&&ri!==2){
       const d=ri-2;clicks+=d*2;const roastSpecific=/light|dark/i.test(String(r.temp));if(t1!=null&&!roastSpecific)t1-=d;
       why.push(`Moved ${Math.abs(d*2)} clicks ${d<0?"finer":"coarser"}${t1!=null&&!roastSpecific?` and ${Math.abs(d)} °C ${d<0?"hotter":"cooler"}`:""} for a ${roastWord(ctx.roast)} roast.`);
     }
   }
-  if(from!=="coffee"&&/natural|anaerobic|honey/.test(pr)&&clicks!=null){
+  if(!r.tuned&&from!=="coffee"&&/natural|anaerobic|honey/.test(pr)&&clicks!=null){
     clicks+=1;if(t1!=null)t1-=1;
     why.push(`One click coarser${t1!=null?" and 1 °C cooler":""} for a ${pr} coffee, which gives up its flavour more easily than a washed one.`);
   }
@@ -1478,12 +1544,14 @@ function coachCore(key,lane,roastDate,roast,ctx){
     ctx=ctx||{};
     const picked=ctx.recipe&&byId[ctx.recipe]&&laneOf({device:byId[ctx.recipe].dev,recipe:ctx.recipe})===lane?byId[ctx.recipe]:null;
     const inLane=brews.map(normBrew).filter(b=>laneOf(b)===lane&&b.score!=null&&byId[b.recipe]);
-    let r=picked||(inLane.length?byId[inLane.slice().sort((a,b)=>b.score-a.score)[0].recipe]:null);
+    const newBean=ctx.name&&!brews.some(b=>bkey(b.bean,b.roaster)===bkey(ctx.name,ctx.roaster));
+    const sg=!picked&&lane!=="ap"&&newBean?suggestFor(Object.assign({},ctx,{roast})):null;
+    let r=picked||(sg&&sg.r)||(inLane.length?byId[inLane.slice().sort((a,b)=>b.score-a.score)[0].recipe]:null);
     r=r||R.find(x=>x.dev===(lane==="ap"?"ap":"sw"))||R[0];
     const pl=planFor(r,Object.assign({},ctx,{roast,roastDate}));
     return {state:"start",rule:"start",badge:"First brew of this bag",
       head:pl.clicks!=null?`Start at ${pl.clicks} clicks on ${recipeLabel(r)}.`:`Start on ${recipeLabel(r)}.`,
-      body:[`Nothing logged for this bag on the ${lab} yet.`,...pl.why,pl.rest].filter(Boolean).join(" "),
+      body:[sg?`Nothing logged for this coffee yet. ${sg.why}`:`Nothing logged for this bag on the ${lab} yet.`,...pl.why,pl.rest].filter(Boolean).join(" "),
       hold:"Brew it as written and log it. The coaching starts on the second brew.",
       target:{recipe:r.id,clicks:pl.clicks,dose:r.dose,water:r.water,temp:pl.t1,temp2:pl.t2}};
   }
@@ -1604,7 +1672,7 @@ function bagCtx(){
     if(h&&bagBrews(bagKey(h),lane).length){name=h.bean;roaster=h.roaster||"";roast=h.roast||roast;rd=h.roastDate||rd;key=bagKey(h)}
   }
   const process=bp==="__new"?$("#fProcess").value:(nb?nb.process||"":"");
-  return {key,lane,name,roaster,roastDate:rd,roast,process,recipe:fRecipe.value,label:name+(roaster?", "+roaster:"")};
+  return {key,lane,name,roaster,roastDate:rd,roast,process,notes:nb?nb.notes||"":"",decaf:!!(nb&&nb.decaf),recipe:fRecipe.value,label:name+(roaster?", "+roaster:"")};
 }
 const pendKey=c=>"pend|"+c.key+"|"+c.lane;
 function setPend(c,v){if(v)lsSet(pendKey(c),v);else try{localStorage.removeItem(pendKey(c))}catch(e){}}
@@ -1957,6 +2025,7 @@ function beanCard(b){
     ${topFlav(b)}
     ${dialTable(b)}
     ${best?`<div class="mine">Best so far: ${best.score}/10, ${esc(br?recipeLabel(br):"own recipe")}${best.clicks!=null?`, ${best.clicks} clicks`:""}${best.temp!=null?`, ${best.temp} °C`:""}.</div>`:`<div class="muted" style="font-size:13px">No brews logged yet.</div>`}
+    ${(()=>{if(b.finished)return "";const sg=suggestFor(b);return sg?`<div class="plan"><div class="eyebrow">Suggested Switch recipe</div><div><b>${esc(sg.r.name)}</b>  ·  ${esc(sg.r.temp)}  ·  ${esc(sg.r.c5)} clicks  ·  ${sg.r.dose} g to ${sg.r.water} g</div><div class="pwhy">${esc(sg.why)}</div><div><button type="button" class="btn small" data-suggest="${esc(b.id)}">Brew it</button></div></div>`:""})()}
     <div class="row">
       <button class="btn small primary" data-logbean="${esc(b.id)}">Log a brew</button>
       ${best?`<button class="btn small" data-bestagain="${esc(best.id)}">Repeat best</button>`:""}
@@ -1989,7 +2058,7 @@ function openBeanEditor(id,restock){
   $("#beanSave").textContent=restock?"Start new bag":"Save coffee";
   const set=(i,v)=>$(i).value=v??"";
   set("#bName",b&&b.name);fillRoasters();setRoaster("b",b&&b.roaster);set("#bOrigin",b&&b.origin);set("#bVariety",b&&b.variety);set("#bRoast",b&&b.roast);set("#bProcess",b&&b.process);
-  set("#bRoastDate",restock?"":b&&b.roastDate);set("#bBag",b&&b.bagWeight);set("#bNotes",b&&b.notes);
+  set("#bRoastDate",restock?"":b&&b.roastDate);set("#bBag",b&&b.bagWeight);set("#bNotes",b&&b.notes);$("#bDecaf").checked=!!(b&&b.decaf);
   $("#beanEditor").hidden=false;setTimeout(()=>$(restock?"#bRoastDate":"#bName").focus(),0);
 }
 $("#addBeanBtn").addEventListener("click",()=>openBeanEditor(null));
@@ -1999,17 +2068,20 @@ $("#beanForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const bag=$("#bBag").value;
   const fields={name:$("#bName").value.trim(),roaster:readRoaster("b"),origin:$("#bOrigin").value.trim(),variety:$("#bVariety").value.trim(),
-    roast:$("#bRoast").value,process:$("#bProcess").value,roastDate:$("#bRoastDate").value,bagWeight:bag===""?null:+bag,notes:$("#bNotes").value.trim()};
+    roast:$("#bRoast").value,process:$("#bProcess").value,roastDate:$("#bRoastDate").value,bagWeight:bag===""?null:+bag,notes:$("#bNotes").value.trim(),decaf:$("#bDecaf").checked};
   const obj=beanEditing?materialize(beanEditing,fields):Object.assign({id:newId(),finished:false,created:Date.now()},fields);
   if(beanRestock){obj.finished=false;obj.restockedAt=Date.now()}
   $("#beanSave").disabled=true;
-  try{await saveBean(obj);toast(beanRestock?"New bag started":beanEditing?"Coffee updated":"Coffee saved");$("#beanEditor").hidden=true}
+  try{await saveBean(obj);const sg=suggestFor(obj);toast(beanRestock?"New bag started":beanEditing?"Coffee updated":sg?`Saved. Suggested recipe: ${sg.r.name}`:"Coffee saved");$("#beanEditor").hidden=true}
   catch(err){toast("Could not save the coffee. Try again.")}
   finally{$("#beanSave").disabled=false}
 });
 $("#p-beans").addEventListener("click",async e=>{
-  const t=e.target.closest("[data-logbean],[data-bestagain],[data-editbean],[data-finish],[data-unfin],[data-restock]");if(!t)return;
+  const t=e.target.closest("[data-logbean],[data-bestagain],[data-editbean],[data-finish],[data-unfin],[data-restock],[data-suggest]");if(!t)return;
   const d=t.dataset;
+  if(d.suggest){let b=allBeans().find(x=>x.id===d.suggest);const sg=suggestFor(b);if(!sg)return;
+    if(b.virtual){b=materialize(b,{});await saveBean(b)}
+    lsSet("brewBean",b.id);fillBrewBean();pickBrew(sg.r.id);showTab("brew");window.scrollTo(0,0);return}
   if(d.logbean){resetForm(true);fillBeanPick(d.logbean);showTab("log");window.scrollTo(0,0)}
   else if(d.bestagain){const b=brews.find(x=>x.id===d.bestagain);if(b)loadBrew(b,false)}
   else if(d.editbean){openBeanEditor(d.editbean);window.scrollTo(0,0)}
