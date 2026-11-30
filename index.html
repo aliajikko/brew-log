@@ -116,6 +116,9 @@ ol.steps .t{font-family:var(--mono);font-size:13px;color:var(--muted);padding-to
 .valve.closed{background:var(--sunk);color:var(--ink);border:1px solid var(--line)}
 .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px;margin:0}
 .kv dt{color:var(--muted)}
+.kv.stack{grid-template-columns:1fr;gap:2px}
+.kv.stack dt{color:var(--ink);font-weight:600;margin-top:8px}
+.kv.stack dt:first-child{margin-top:0}
 .kv dd{margin:0}
 
 /* brew timer */
@@ -505,6 +508,7 @@ ol.steps li.active{border-radius:12px}
   <section class="panel" id="p-guide" hidden>
     <div class="chips" id="guideNav">
       <button class="chip" aria-pressed="true" data-v="taste">Tasting</button>
+      <button class="chip" aria-pressed="false" data-v="beans">Beans</button>
       <button class="chip" aria-pressed="false" data-v="grind">Grind</button>
     </div>
     <div class="panel" id="g-taste">
@@ -540,6 +544,61 @@ ol.steps li.active{border-radius:12px}
       </div>
       <h2 style="margin-top:6px">Exercises</h2>
       <div class="panel" id="exList"></div>
+    </div>
+    <div class="panel" id="g-beans" hidden>
+      <div class="box panel">
+        <h2>Reading a coffee bag</h2>
+        <p style="margin:0">Every label gives you clues for a starting recipe. Read them in this order, because the roast matters most.</p>
+        <dl class="kv">
+          <dt>Roast</dt><dd>Sets the water temperature. "Filter roast" usually means light to medium, "espresso roast" is usually darker. Notes of fruit, flowers, citrus or tea point to light. Chocolate, caramel and nuts point to medium. Smoky or bittersweet points to dark. Light beans are dry and cinnamon brown, dark beans are very dark with oil on the surface.</dd>
+          <dt>Process</dt><dd>Sets the brew style. <b>Washed</b> is clean and bright. <b>Natural</b> is fruity and heavier, and easy to push into boozy flavours. <b>Honey</b> sits in between, sweet with medium body. <b>Anaerobic</b> and experimental lots are intense and loud.</dd>
+          <dt>Origin</dt><dd>Tells you about density. High-grown coffee, about 1,600 m and up, common in Ethiopia, Kenya and Colombia, is dense and needs hotter water and a finer grind. Lower-grown coffee, such as much of Brazil, is softer and extracts more easily.</dd>
+          <dt>Variety</dt><dd>A minor clue. Gesha and SL28 lean floral and bright, so protect their clarity. Caturra and Bourbon lean sweet and balanced.</dd>
+          <dt>Roast date</dt><dd>Light roasts are usually best from about one week to four to six weeks after roasting. Darker roasts are ready in a few days and fade after about three weeks. Very fresh coffee bubbles a lot, so give it a longer bloom.</dd>
+        </dl>
+      </div>
+      <div class="box panel">
+        <h2>Brewing to suit the bean</h2>
+        <p style="margin:0">Starting points for the Switch with 15 g of coffee. The app suggests one of these for each coffee, and the full recipes are under Recipes, By bean.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Coffee</th><th>Water</th><th>Ratio</th><th>Dial</th><th>Clicks</th><th>Style</th></tr></thead>
+          <tbody>
+            <tr><td>Light, washed</td><td class="num">94 to 96 °C</td><td class="num">1:16 to 1:17</td><td class="num">12 to 13</td><td class="num">36 to 39</td><td>Open first, then closed</td></tr>
+            <tr><td>Light, natural or honey</td><td class="num">92 to 94 °C</td><td class="num">1:15 to 1:16</td><td class="num">13</td><td class="num">39</td><td>Closed first</td></tr>
+            <tr><td>Light, anaerobic</td><td class="num">90 to 92 °C</td><td class="num">1:16</td><td class="num">13 to 14</td><td class="num">39 to 42</td><td>Closed first</td></tr>
+            <tr><td>Medium</td><td class="num">90 to 93 °C</td><td class="num">1:15 to 1:16</td><td class="num">14</td><td class="num">42</td><td>Full immersion</td></tr>
+            <tr><td>Dark</td><td class="num">85 to 88 °C</td><td class="num">1:15 to 1:16</td><td class="num">15</td><td class="num">45</td><td>Full immersion</td></tr>
+            <tr><td>Decaf</td><td class="num">88 to 91 °C</td><td class="num">1:16</td><td class="num">14</td><td class="num">42</td><td>Full immersion</td></tr>
+          </tbody></table></div>
+        <p style="margin:0"><strong>Why they differ.</strong> Light, dense beans give up their flavour slowly, so they get the hottest water and the finest grind. Dark beans are porous and extract fast, so everything is cooler, coarser and gentler. Natural and anaerobic coffees extract more easily than washed ones, so they run a little cooler. Decaf behaves like a roast one step darker than it looks.</p>
+        <p class="muted" style="margin:0;font-size:13px">These are starting points. Taste decides the final setting.</p>
+      </div>
+      <div class="box panel">
+        <h2>Bringing out different flavours</h2>
+        <p style="margin:0">Water takes flavour out of coffee in a rough order: bright acids first, then sweetness, then bitterness. Most of what you can change moves the cup along that line, or changes how heavy it feels.</p>
+        <dl class="kv stack">
+          <dt>More sweetness</dt><dd>Extract a little more. Go 1 click finer, or 2 °C hotter, or steep 15 seconds longer. On the Switch, starting with the valve closed adds sweetness and body.</dd>
+          <dt>Brighter, juicier</dt><dd>Keep the water hot for light roasts, and use more open-valve time. If bright has become sour and thin, the cup is under-extracted, so go finer or hotter.</dd>
+          <dt>More clarity</dt><dd>More open-valve time, a wider ratio such as 1:16.5, less stirring and a rinsed paper. Clarity suits washed coffees, Gesha and SL28.</dd>
+          <dt>More body</dt><dd>More closed-valve time and a tighter ratio such as 1:15. Body suits naturals and medium roasts.</dd>
+          <dt>Florals and tea notes</dt><dd>These are delicate. Stir gently, avoid over-extracting, and if the cup tastes harsh, drop the water 2 to 3 °C. They show best once the cup has cooled a little.</dd>
+          <dt>Ripe fruit without the booze</dt><dd>For naturals and anaerobics, go cooler or coarser when the fruit turns boozy, harsh or funky.</dd>
+          <dt>Less bitterness</dt><dd>Go 1 click coarser, or cooler water, or a shorter steep, and stir less. For dark roasts, cooler water does the most.</dd>
+        </dl>
+        <p style="margin:0"><strong>Change one thing per brew</strong>, in this order: grind, then temperature, then steep time, then ratio. Otherwise you cannot tell which change helped.</p>
+        <p style="margin:0"><strong>Let the cup cool.</strong> Flavours are hard to read when coffee is very hot. Taste again after a few minutes, when sweetness and fruit are easier to pick out.</p>
+        <p style="margin:0"><strong>Some flavours are not yours to brew.</strong> Papery, musty or stale notes come from an old or faulty coffee. Smoky and burnt come from the roast. Winey and fermented usually come from the processing.</p>
+      </div>
+      <div class="box panel">
+        <h2>Using the drain as a check</h2>
+        <p style="margin:0">On the Switch the valve controls steep time, so the grind mainly changes how strong the extraction is and how fast the final drain runs.</p>
+        <dl class="kv stack">
+          <dt>Drains much faster than usual</dt><dd>The grind is probably too coarse.</dd>
+          <dt>Drain stalls</dt><dd>The grind is too fine, or fines are clogging the paper. Naturals make more fines, so allow them a slower drain.</dd>
+          <dt>Drain is fine, taste is off</dt><dd>Adjust temperature or steep time, not the grind.</dd>
+        </dl>
+        <p class="muted" style="margin:0;font-size:13px">For 20 g of coffee, go about half a dial number coarser and expect the drain to take about 30 seconds longer. Use filtered water. Very soft water can taste flat and sour, and very hard water mutes the fruit. Changing paper brand can shift the grind by 1 to 2 clicks.</p>
+      </div>
     </div>
     <div class="panel" id="g-grind" hidden>
     <div class="box panel">
@@ -2208,7 +2267,7 @@ $("#exList").addEventListener("click",e=>{
   const ses=lsGet("training",[]);ses.push({id:newId(),ex:id,date:today(),notes});lsSet("training",ses);renderEx();toast("Session saved");
 });
 let guideSub="taste";
-function setGuide(v){guideSub=v;$("#g-taste").hidden=v!=="taste";$("#g-grind").hidden=v!=="grind";document.querySelectorAll("#guideNav .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===v)))}
+function setGuide(v){guideSub=v;$("#g-taste").hidden=v!=="taste";$("#g-grind").hidden=v!=="grind";$("#g-beans").hidden=v!=="beans";document.querySelectorAll("#guideNav .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===v)))}
 chipGroup($("#guideNav"),setGuide);
 function openGuide(sub,anchor){showTab("guide");setGuide(sub);setTimeout(()=>{const el=anchor&&document.getElementById(anchor);el?el.scrollIntoView({block:"start"}):window.scrollTo(0,0)},0)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-guide]");if(g)openGuide(g.dataset.guide)});
