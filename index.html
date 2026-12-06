@@ -824,6 +824,11 @@ const R = [
  src:"https://www.hario-europe.com/blogs/hario-community/interview-with-ryan-wibawa-switch-recipe", verified:true},
 
 /* Training */
+{id:"kasuya-10pour", dev:"sw", kind:"expert", name:"10 Pour", author:"Tetsu Kasuya", cred:"World Brewers Cup Champion 2016",
+ dose:20, water:300, temp:"95 to 96 °C", grind:"Very coarse (Comandante 40 to 45)", c5:"43 to 48", setup:"Valve open the whole time, so the Switch works as a V60. Rinse the paper.",
+ steps:[{t:0,v:"open",a:"Pour to 30 g."},{t:15,v:"open",a:"Pour to 60 g."},{t:30,v:"open",a:"Pour to 90 g."},{t:45,v:"open",a:"Pour to 120 g."},{t:60,v:"open",a:"Pour to 150 g."},{t:75,v:"open",a:"Pour to 180 g."},{t:90,v:"open",a:"Pour to 210 g."},{t:105,v:"open",a:"Pour to 240 g."},{t:120,v:"open",a:"Pour to 270 g."},{t:135,v:"open",a:"Pour to 300 g."},{t:195,a:"Done when the drip slows."}],
+ notes:"Ten small pours of 30 g, 15 seconds apart. The pours stir the bed lightly and keep fresh hot water moving through the grounds, for a sweet, syrupy cup with more body. Anywhere from 7 to 10 pours works. Weak or sour: a few clicks finer. The 20 g dose and the finish time are assumed, because the write-up gives only the pour size, the interval, the grind and the temperature. Check them against his video.",
+ src:"https://www.beeancoffee.com/?p=16029", verified:false},
 /* Switch recipes by bean profile, from Ali's Switch brewing guide. 15 g dose. The dial numbers are the C5's, 3 clicks each.
    They are already tuned to roast and process, so the plan does not shift them again. */
 {id:"guide-light-washed", dev:"sw", kind:"guide", tuned:true, name:"Light roast, washed", author:"Switch guide", cred:"By bean profile",
@@ -880,7 +885,7 @@ const KIND = {expert:"Expert", champ:"Champion", train:"Training", mine:"Mine", 
    about 20 microns a click, so the usual size names land here. A recipe names a size, the coffee picks the spot inside it. */
 const BANDS={F:{n:"fine",lo:15,hi:24},MF:{n:"medium fine",lo:25,hi:31},M:{n:"medium",lo:32,hi:37},MC:{n:"medium coarse",lo:38,hi:42},C:{n:"coarse",lo:43,hi:48}};
 const RECIPE_BAND={"hoffmann-ultimate-ap":"MF","kasuya-ap":"C","chronicler-light-ap":"F","chronicler-long-ap":"C","hedrick-ap":"MF","wac-2025":"C","wac-2024":"MC","wac-2023":"MC","wac-2022":"C","wac-2021":"M","wac-2019":"MC","wac-2018":"MC","wac-2017":"MC","wac-2016":"C","wac-2015":"M",
-  "kasuya-hybrid":"MF","kasuya-new-hybrid":"MC","kasuya-switch-2022":"M","kasuya-iced-2026":"MC","chronicler-5050":"MF","chronicler-8g":"MF","hoffmann-switch":"F","hario-official":"MF","winton-immersion":"MF","winton-bloom":"MF","fukahori":"M","sherry-hsu":"MC","boen":"MF","wibawa":"M"};
+  "kasuya-hybrid":"MF","kasuya-new-hybrid":"MC","kasuya-switch-2022":"M","kasuya-iced-2026":"MC","kasuya-10pour":"C","chronicler-5050":"MF","chronicler-8g":"MF","hoffmann-switch":"F","hario-official":"MF","winton-immersion":"MF","winton-bloom":"MF","fukahori":"M","sherry-hsu":"MC","boen":"MF","wibawa":"M"};
 R.forEach(r=>{const b=BANDS[RECIPE_BAND[r.id]];if(b){r.band=b;r.c5=`${b.lo} to ${b.hi}`}});
 /* Your own recipes live beside the built-in ones, so the timer, the log and the coach treat them the same. */
 let myRecipes = lsGet("recipes-local",[]);
@@ -1481,7 +1486,7 @@ function planFor(r,ctx){
     if(/natural|anaerobic|honey/.test(pr)&&clicks<bd.hi){clicks+=1;why.push(`One click coarser for a ${pr} coffee, which gives up its flavour more easily than a washed one.`)}
     const ageNow=ctx.roastDate?Math.round((new Date(today())-new Date(ctx.roastDate))/864e5):null;
     if(ageNow!=null&&ageNow>restFor(ctx.roast).peak&&clicks>bd.lo){clicks-=1;why.push("One click finer because the coffee is past its peak.")}
-    if(ri!=null&&ri!==2&&t1!=null&&!/light|dark/i.test(String(r.temp))){const d=ri-2;t1-=d;why.push(`${Math.abs(d)} °C ${d<0?"hotter":"cooler"} than the recipe for the roast.`)}
+    if(ri!=null&&ri!==2&&t1!=null&&!(ri<2&&t1>=95)&&!/light|dark/i.test(String(r.temp))){const d=ri-2;t1-=d;why.push(`${Math.abs(d)} °C ${d<0?"hotter":"cooler"} than the recipe for the roast.`)}
   }else if(clicks!=null){
     why.push(r.tuned?`The guide sets ${r.c5} clicks for this profile.`:`The recipe's C5 estimate is ${r.c5} clicks.`);
     if(!r.tuned&&ri!=null&&ri!==2){
